@@ -95,6 +95,25 @@
 					</Method>
 				</ChildObjects>
 			</URLTemplate>
+			<URLTemplate uuid="7c1e9a20-4b6d-4e8f-9a31-5d2c8b7e6f10">
+				<Properties>
+					<Name>Переоценка</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/prices/reprice</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="8d2f0b31-5c7e-4f9a-8b42-6e3d9c8f7011">
+						<Properties>
+							<Name>Переоценить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>Переоценить</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
 		</ChildObjects>
 	</HTTPService>
 </MetaDataObject>

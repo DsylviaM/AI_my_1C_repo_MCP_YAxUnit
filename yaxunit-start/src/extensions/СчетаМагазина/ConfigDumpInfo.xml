@@ -24,6 +24,8 @@
 			<Metadata name="HTTPService.СчетаМагазина.URLTemplate.Типы" id="9360e8ea-266e-47d8-b554-9518853828a5"/>
 			<Metadata name="HTTPService.СчетаМагазина.URLTemplate.Объект" id="99130163-0469-4f20-9066-f9f7f8e9d9db"/>
 			<Metadata name="HTTPService.СчетаМагазина.URLTemplate.Объект.Method.Получить" id="f12aa160-2af1-4885-9a02-b32cf0cafa89"/>
+			<Metadata name="HTTPService.СчетаМагазина.URLTemplate.Переоценка" id="7c1e9a20-4b6d-4e8f-9a31-5d2c8b7e6f10"/>
+			<Metadata name="HTTPService.СчетаМагазина.URLTemplate.Переоценка.Method.Переоценить" id="8d2f0b31-5c7e-4f9a-8b42-6e3d9c8f7011"/>
 		</Metadata>
 		<Metadata name="HTTPService.СчетаМагазина.Module" id="14c04c1c-6f46-4810-a368-e47a36138ae4.0" configVersion="c84b93674d103213595ee9129c98df645eb4f53e"/>
 	</ConfigVersions>
