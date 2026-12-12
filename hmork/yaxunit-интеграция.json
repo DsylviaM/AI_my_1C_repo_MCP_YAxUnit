@@ -1,0 +1,10 @@
+{
+  "filter": {
+    "extensions": ["Тесты"],
+    "tags": ["Интеграция"]
+  },
+  "reportFormat": "jUnit",
+  "reportPath": "C:\\Users\\MuyzhezemnikNN\\Documents\\1C\\DemoSSL4\\yaxunit\\интеграция.xml",
+  "exitCode": "C:\\Users\\MuyzhezemnikNN\\Documents\\1C\\DemoSSL4\\yaxunit\\интеграция-exit.txt",
+  "closeAfterTests": true
+}

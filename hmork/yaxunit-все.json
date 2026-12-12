@@ -1,0 +1,9 @@
+{
+  "filter": {
+    "extensions": ["Тесты"]
+  },
+  "reportFormat": "jUnit",
+  "reportPath": "C:\\Users\\MuyzhezemnikNN\\Documents\\1C\\DemoSSL4\\yaxunit\\все.xml",
+  "exitCode": "C:\\Users\\MuyzhezemnikNN\\Documents\\1C\\DemoSSL4\\yaxunit\\все-exit.txt",
+  "closeAfterTests": true
+}

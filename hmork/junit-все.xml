@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+	<testsuite id="0" name="Общий модуль СчетаМагазинаСуммы. Расхождения() [Сервер]" classname="ТестыЮнит" tests="3" errors="0" skipped="0" failures="0" timestamp="2026-12-12T21:22:27" time="0.038" package="Тесты" context="Сервер">
+		<testcase name="Расхождения(). Произведение" classname="ТестыЮнит.Расхождения_Произведение" time="0.01" context="Сервер"/>
+		<testcase name="Расхождения(). Множители" classname="ТестыЮнит.Расхождения_Множители" time="0.002" context="Сервер"/>
+		<testcase name="Расхождения(). Допустимое округление" classname="ТестыЮнит.Расхождения_Округление" time="0" context="Сервер">
+			<properties>
+				<property name="tag" value="Юнит"/>
+			</properties>
+		</testcase>
+		<properties>
+			<property name="context" value="Сервер"/>
+			<property name="tag" value="Юнит"/>
+		</properties>
+	</testsuite>
+	<testsuite id="1" name="Общий модуль СчетаМагазинаЦены. НоваяЦена() [Сервер]" classname="ТестыЮнит" tests="3" errors="0" skipped="0" failures="0" timestamp="2026-12-12T21:22:27" time="0.024" package="Тесты" context="Сервер">
+		<testcase name="НоваяЦена(). Процент вверх" classname="ТестыЮнит.НоваяЦена_ПроцентВверх" time="0.002" context="Сервер"/>
+		<testcase name="НоваяЦена(). Процент вниз" classname="ТестыЮнит.НоваяЦена_ПроцентВниз" time="0.001" context="Сервер"/>
+		<testcase name="НоваяЦена(). Половина вверх" classname="ТестыЮнит.НоваяЦена_ПоловинаВверх" time="0.001" context="Сервер"/>
+		<properties>
+			<property name="context" value="Сервер"/>
+			<property name="tag" value="Юнит"/>
+		</properties>
+	</testsuite>
+	<testsuite id="2" name="Общий модуль СчетаМагазинаСервис. СоздатьОбъект() [Сервер]" classname="ТестыИнтеграция" tests="2" errors="0" skipped="0" failures="0" timestamp="2026-12-12T21:22:27" time="0.777" package="Тесты" context="Сервер">
+		<testcase name="СоздатьОбъект(). Отказ суммы" classname="ТестыИнтеграция.СоздатьОбъект_ОтказСуммы" time="0.125" context="Сервер"/>
+		<testcase name="СоздатьОбъект(). Верный счёт" classname="ТестыИнтеграция.СоздатьОбъект_ВерныйСчет" time="0.529" context="Сервер">
+			<properties>
+				<property name="tag" value="Интеграция"/>
+			</properties>
+		</testcase>
+		<properties>
+			<property name="context" value="Сервер"/>
+			<property name="tag" value="Интеграция"/>
+		</properties>
+	</testsuite>
+	<testsuite id="3" name="Общий модуль СчетаМагазинаСервис. Переоценить() [Сервер]" classname="ТестыИнтеграция" tests="4" errors="0" skipped="0" failures="0" timestamp="2026-12-12T21:22:28" time="1.593" package="Тесты" context="Сервер">
+		<testcase name="Переоценить(). История" classname="ТестыИнтеграция.Переоценить_История" time="0.251" context="Сервер"/>
+		<testcase name="Переоценить(). Нет цены" classname="ТестыИнтеграция.Переоценить_НетЦены" time="0.201" context="Сервер"/>
+		<testcase name="Переоценить(). Повтор" classname="ТестыИнтеграция.Переоценить_Повтор" time="0.129" context="Сервер"/>
+		<testcase name="Переоценить(). Процент" classname="ТестыИнтеграция.Переоценить_Процент" time="0.116" context="Сервер"/>
+		<properties>
+			<property name="context" value="Сервер"/>
+			<property name="tag" value="Интеграция"/>
+		</properties>
+	</testsuite>
+	<properties>
+		<property name="Конфигурация" value="Демонстрационная конфигурация &quot;Библиотека стандартных подсистем&quot;, редакция 3.2"/>
+		<property name="ВерсияКонфигурации" value="3.2.1.569"/>
+		<property name="ВерсияПлатформы" value="8.5.1.1150"/>
+		<property name="ИнформационнаяСреда" value="DEV"/>
+		<property name="ТестовыйДвижок" value="YAXUNIT"/>
+		<property name="ВерсияТестовогоДвижка" value="25.12"/>
+		<property name="ВстроенныйЯзык" value="ru"/>
+		<property name="ОперационнаяСистемаКлиент" value="Windows"/>
+		<property name="АрхитектураКлиент" value="x86_64"/>
+		<property name="ОперационнаяСистемаСервер" value="Windows"/>
+		<property name="АрхитектураСервер" value="x86_64"/>
+		<property name="ФайловаяБаза" value="true"/>
+		<property name="ОбычноеПриложение" value="false"/>
+		<property name="ВебКлиент" value="false"/>
+		<property name="ТолстыйКлиент" value="true"/>
+		<property name="ВремяЗапуска" value="2026-12-12T21:22:27"/>
+		<property name="Расширения" value="    |_ДемоРасширение |1.0.1.14 |Нет |Нет |
+    |СчетаМагазина |1.0 |Нет |Нет |
+    |YAXUNIT |25.12 |Нет |Нет |
+    |Тесты |1.0 |Нет |Нет |"/>
+	</properties>
+</testsuites>
