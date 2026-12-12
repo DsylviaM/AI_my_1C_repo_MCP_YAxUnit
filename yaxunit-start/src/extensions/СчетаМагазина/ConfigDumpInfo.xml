@@ -9,6 +9,8 @@
 		<Metadata name="CommonModule.СчетаМагазинаМетаданные.Module" id="de129c8d-2fbb-4ae4-8c9b-a08e3d9a8411.0" configVersion="fde97e37308878bc6956fd6448a22a849c049ff4"/>
 		<Metadata name="CommonModule.СчетаМагазинаСуммы" id="a59df64f-3c0d-4427-b16e-cdf8236a991b" configVersion="0000000000000000000000000000000000000000"/>
 		<Metadata name="CommonModule.СчетаМагазинаСуммы.Module" id="a59df64f-3c0d-4427-b16e-cdf8236a991b.0" configVersion="0000000000000000000000000000000000000000"/>
+		<Metadata name="CommonModule.СчетаМагазинаЦены" id="be8b7055-cd71-41b2-8d27-d61e597a7bc4" configVersion="0000000000000000000000000000000000000000"/>
+		<Metadata name="CommonModule.СчетаМагазинаЦены.Module" id="be8b7055-cd71-41b2-8d27-d61e597a7bc4.0" configVersion="0000000000000000000000000000000000000000"/>
 		<Metadata name="CommonModule.СчетаМагазинаСервис" id="4e29f8ac-30b2-473c-876a-38bc63ae1be8" configVersion="0000000000000000000000000000000000000000"/>
 		<Metadata name="CommonModule.СчетаМагазинаСервис.Module" id="4e29f8ac-30b2-473c-876a-38bc63ae1be8.0" configVersion="0000000000000000000000000000000000000000"/>
 		<Metadata name="Configuration.СчетаМагазина" id="fb878ef7-7e44-4c49-b00d-47dfb2b71e92" configVersion="026d71d04c46ee15e2d036967f2218c89c757f09"/>

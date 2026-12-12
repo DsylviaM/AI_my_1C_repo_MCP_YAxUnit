@@ -65,6 +65,7 @@
 			<CommonModule>СчетаМагазинаДанные</CommonModule>
 			<CommonModule>СчетаМагазинаЗначения</CommonModule>
 			<CommonModule>СчетаМагазинаСуммы</CommonModule>
+			<CommonModule>СчетаМагазинаЦены</CommonModule>
 			<CommonModule>СчетаМагазинаСервис</CommonModule>
 			<HTTPService>СчетаМагазина</HTTPService>
 		</ChildObjects>
