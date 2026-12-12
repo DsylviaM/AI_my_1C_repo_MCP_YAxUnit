@@ -360,3 +360,27 @@ Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
 # @name invoiceRead
 GET {{$dotenv OBJECT_SERVICE_URL}}/object?type=Документ._ДемоСчетНаОплатуПокупателю&id={{$dotenv OBJECT_SERVICE_INVOICE_ID}}
 Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Переоценка: допустимый процент
+# @name reprice
+POST {{$dotenv OBJECT_SERVICE_URL}}/prices/reprice
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+Content-Type: application/json; charset=utf-8
+
+{
+  "items": ["{{$dotenv OBJECT_SERVICE_REPRICE_ITEM}}"],
+  "percent": 7,
+  "date": "2026-12-01"
+}
+
+### Переоценка: недопустимый процент
+# @name repricePercent
+POST {{$dotenv OBJECT_SERVICE_URL}}/prices/reprice
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+Content-Type: application/json; charset=utf-8
+
+{
+  "items": ["{{$dotenv OBJECT_SERVICE_REPRICE_ITEM}}"],
+  "percent": 150,
+  "date": "2026-12-01"
+}
