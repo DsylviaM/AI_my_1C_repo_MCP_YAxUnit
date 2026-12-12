@@ -1,0 +1,9 @@
+{
+  "filter": {
+    "extensions": ["Тесты"],
+    "tags": ["Юнит"]
+  },
+  "reportFormat": "jUnit",
+  "reportPath": "1c/logs/yaxunit/юнит.xml",
+  "exitCode": "1c/logs/yaxunit/юнит-exit.txt"
+}

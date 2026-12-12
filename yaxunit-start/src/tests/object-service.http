@@ -1,0 +1,362 @@
+# Порядок: types → описание типа → поиск ссылок → намеренный POST → GET по UUID ответа.
+# POST не повторяется автоматически: каждый повтор создаёт новый объект.
+# Для чтения UUID из ответа POST помещается в .env рядом с файлом.
+# Значения URL-параметров в .env заранее кодируются encodeURIComponent (пробел — %20).
+# Числа в телах — пример: одна единица товара по цене 100; суммы счёта заданы клиентом.
+# null означает штатное пустое значение типа, обязательность сохраняется.
+
+### Поиск типа поступления
+# @name types
+GET {{$dotenv OBJECT_SERVICE_URL}}/types?q={{$dotenv OBJECT_SERVICE_TYPES_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Описание: Справочник._ДемоПартнеры
+# @name partnerSchema
+GET {{$dotenv OBJECT_SERVICE_URL}}/type?name=Справочник._ДемоПартнеры
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Описание: Документ._ДемоПоступлениеТоваров
+# @name receiptSchema
+GET {{$dotenv OBJECT_SERVICE_URL}}/type?name=Документ._ДемоПоступлениеТоваров
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Описание: Документ._ДемоСчетНаОплатуПокупателю
+# @name invoiceSchema
+GET {{$dotenv OBJECT_SERVICE_URL}}/type?name=Документ._ДемоСчетНаОплатуПокупателю
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Выбор ссылки: Родитель партнёра
+# @name searchParent
+GET {{$dotenv OBJECT_SERVICE_URL}}/search?type=Справочник._ДемоПартнеры&q={{$dotenv OBJECT_SERVICE_PARENT_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Выбор ссылки: Валюта счёта
+# @name searchInvoiceCurrency
+GET {{$dotenv OBJECT_SERVICE_URL}}/search?type=Справочник.Валюты&q={{$dotenv OBJECT_SERVICE_INVOICE_CURRENCY_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Выбор ссылки: Партнёр счёта
+# @name searchInvoicePartner
+GET {{$dotenv OBJECT_SERVICE_URL}}/search?type=Справочник._ДемоПартнеры&q={{$dotenv OBJECT_SERVICE_INVOICE_PARTNER_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Выбор ссылки: Контрагент счёта
+# @name searchInvoiceCounterparty
+GET {{$dotenv OBJECT_SERVICE_URL}}/search?type=Справочник._ДемоКонтрагенты&q={{$dotenv OBJECT_SERVICE_INVOICE_COUNTERPARTY_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Выбор ссылки: Организация счёта
+# @name searchInvoiceOrganization
+GET {{$dotenv OBJECT_SERVICE_URL}}/search?type=Справочник._ДемоОрганизации&q={{$dotenv OBJECT_SERVICE_INVOICE_ORGANIZATION_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Выбор ссылки: Ответственный счёта
+# @name searchInvoiceResponsible
+GET {{$dotenv OBJECT_SERVICE_URL}}/search?type=Справочник.Пользователи&q={{$dotenv OBJECT_SERVICE_INVOICE_RESPONSIBLE_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Выбор ссылки: Подразделение счёта
+# @name searchInvoiceDepartment
+GET {{$dotenv OBJECT_SERVICE_URL}}/search?type=Справочник._ДемоПодразделения&q={{$dotenv OBJECT_SERVICE_INVOICE_DEPARTMENT_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Выбор ссылки: Номенклатура счёта
+# @name searchInvoiceProduct
+GET {{$dotenv OBJECT_SERVICE_URL}}/search?type=Справочник._ДемоНоменклатура&q={{$dotenv OBJECT_SERVICE_INVOICE_PRODUCT_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Выбор ссылки: Организация поступления
+# @name searchReceiptOrganization
+GET {{$dotenv OBJECT_SERVICE_URL}}/search?type=Справочник._ДемоОрганизации&q={{$dotenv OBJECT_SERVICE_RECEIPT_ORGANIZATION_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Выбор ссылки: Партнёр поступления
+# @name searchReceiptPartner
+GET {{$dotenv OBJECT_SERVICE_URL}}/search?type=Справочник._ДемоПартнеры&q={{$dotenv OBJECT_SERVICE_RECEIPT_PARTNER_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Выбор ссылки: Контрагент поступления
+# @name searchReceiptCounterparty
+GET {{$dotenv OBJECT_SERVICE_URL}}/search?type=Справочник._ДемоКонтрагенты&q={{$dotenv OBJECT_SERVICE_RECEIPT_COUNTERPARTY_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Выбор ссылки: Договор поступления
+# @name searchReceiptContract
+GET {{$dotenv OBJECT_SERVICE_URL}}/search?type=Справочник._ДемоДоговорыКонтрагентов&q={{$dotenv OBJECT_SERVICE_RECEIPT_CONTRACT_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Выбор ссылки: Место хранения поступления
+# @name searchReceiptWarehouse
+GET {{$dotenv OBJECT_SERVICE_URL}}/search?type=Справочник._ДемоМестаХранения&q={{$dotenv OBJECT_SERVICE_RECEIPT_WAREHOUSE_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Выбор ссылки: Ответственный поступления
+# @name searchReceiptResponsible
+GET {{$dotenv OBJECT_SERVICE_URL}}/search?type=Справочник.Пользователи&q={{$dotenv OBJECT_SERVICE_RECEIPT_RESPONSIBLE_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Выбор ссылки: Номенклатура поступления
+# @name searchReceiptProduct
+GET {{$dotenv OBJECT_SERVICE_URL}}/search?type=Справочник._ДемоНоменклатура&q={{$dotenv OBJECT_SERVICE_RECEIPT_PRODUCT_Q}}&limit=100
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Создать партнёра однократно
+# @name partnerCreate
+POST {{$dotenv OBJECT_SERVICE_URL}}/object
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+Content-Type: application/json; charset=utf-8
+
+{
+  "type": "Справочник._ДемоПартнеры",
+  "header": {
+    "ВидПартнера": "ЮридическоеЛицо",
+    "Наименование": "{{$dotenv OBJECT_SERVICE_PARTNER_NAME}}",
+    "Родитель": "{{$dotenv OBJECT_SERVICE_FOLDER_ID}}"
+  },
+  "tables": {}
+}
+
+### Создать непроведённое поступление однократно
+# @name receiptCreate
+POST {{$dotenv OBJECT_SERVICE_URL}}/object
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+Content-Type: application/json; charset=utf-8
+
+{
+  "type": "Документ._ДемоПоступлениеТоваров",
+  "header": {
+    "Дата": "{{$dotenv SHOP_INVOICES_DATE}}",
+    "Организация": "{{$dotenv OBJECT_SERVICE_RECEIPT_ORGANIZATSIYA}}",
+    "Партнер": "{{$dotenv OBJECT_SERVICE_RECEIPT_PARTNER}}",
+    "Контрагент": "{{$dotenv OBJECT_SERVICE_RECEIPT_KONTRAGENT}}",
+    "Договор": "{{$dotenv OBJECT_SERVICE_RECEIPT_DOGOVOR}}",
+    "МестоХранения": "{{$dotenv OBJECT_SERVICE_RECEIPT_MESTO_KHRANENIYA}}",
+    "Валюта": null,
+    "Ответственный": "{{$dotenv OBJECT_SERVICE_RECEIPT_OTVETSTVENNYI}}",
+    "Комментарий": null
+  },
+  "tables": {
+    "Товары": [
+      {
+        "Номенклатура": "{{$dotenv OBJECT_SERVICE_RECEIPT_NOMENKLATURA}}",
+        "Количество": 1,
+        "Цена": 100,
+        "НомерГТД": null
+      }
+    ]
+  }
+}
+
+### Создать непроведённый счёт однократно
+# @name invoiceCreate
+POST {{$dotenv OBJECT_SERVICE_URL}}/object
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+Content-Type: application/json; charset=utf-8
+
+{
+  "header": {
+    "Дата": "{{$dotenv SHOP_INVOICES_DATE}}",
+    "ВалютаДокумента": "{{$dotenv SHOP_INVOICES_VALYUTA}}",
+    "Партнер": "{{$dotenv SHOP_INVOICES_PARTNER}}",
+    "Контрагент": "{{$dotenv SHOP_INVOICES_KONTRAGENT}}",
+    "Организация": "{{$dotenv SHOP_INVOICES_ORGANIZATSIYA}}",
+    "Ответственный": "{{$dotenv SHOP_INVOICES_OTVETSTVENNYI}}",
+    "Подразделение": "{{$dotenv SHOP_INVOICES_PODRAZDELENIE}}",
+    "Комментарий": null,
+    "ПроцентОплаты": null,
+    "СуммаВключаетНДС": null,
+    "СуммаОплаты": 100
+  },
+  "tables": {
+    "Товары": [
+      {
+        "Номенклатура": "{{$dotenv SHOP_INVOICES_NOMENKLATURA}}",
+        "Количество": 1,
+        "Цена": 100,
+        "Сумма": 100,
+        "СуммаНДС": 0,
+        "Всего": 100
+      }
+    ]
+  },
+  "type": "Документ._ДемоСчетНаОплатуПокупателю"
+}
+
+### Отказ суммы строки счёта
+# Ожидается 422 amount_mismatch, счёт не создаётся.
+# @name invoiceAmountMismatch
+POST {{$dotenv OBJECT_SERVICE_URL}}/object
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+Content-Type: application/json; charset=utf-8
+
+{
+  "header": {
+    "Дата": "{{$dotenv SHOP_INVOICES_DATE}}",
+    "ВалютаДокумента": "{{$dotenv SHOP_INVOICES_VALYUTA}}",
+    "Партнер": "{{$dotenv SHOP_INVOICES_PARTNER}}",
+    "Контрагент": "{{$dotenv SHOP_INVOICES_KONTRAGENT}}",
+    "Организация": "{{$dotenv SHOP_INVOICES_ORGANIZATSIYA}}",
+    "Ответственный": "{{$dotenv SHOP_INVOICES_OTVETSTVENNYI}}",
+    "Подразделение": "{{$dotenv SHOP_INVOICES_PODRAZDELENIE}}",
+    "Комментарий": null,
+    "ПроцентОплаты": null,
+    "СуммаВключаетНДС": null,
+    "СуммаОплаты": 100
+  },
+  "tables": {
+    "Товары": [
+      {
+        "Номенклатура": "{{$dotenv SHOP_INVOICES_NOMENKLATURA}}",
+        "Количество": 2,
+        "Цена": 100,
+        "Сумма": 150,
+        "СуммаНДС": 0,
+        "Всего": 150
+      }
+    ]
+  },
+  "type": "Документ._ДемоСчетНаОплатуПокупателю"
+}
+
+### Отказ обязательного поля: Партнер
+# @name invoiceMissingHeader
+POST {{$dotenv OBJECT_SERVICE_URL}}/object
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+Content-Type: application/json; charset=utf-8
+
+{
+  "header": {
+    "Дата": "{{$dotenv SHOP_INVOICES_DATE}}",
+    "ВалютаДокумента": "{{$dotenv SHOP_INVOICES_VALYUTA}}",
+    "Контрагент": "{{$dotenv SHOP_INVOICES_KONTRAGENT}}",
+    "Организация": "{{$dotenv SHOP_INVOICES_ORGANIZATSIYA}}",
+    "Ответственный": "{{$dotenv SHOP_INVOICES_OTVETSTVENNYI}}",
+    "Подразделение": "{{$dotenv SHOP_INVOICES_PODRAZDELENIE}}",
+    "Комментарий": null,
+    "ПроцентОплаты": null,
+    "СуммаВключаетНДС": null,
+    "СуммаОплаты": 100
+  },
+  "tables": {
+    "Товары": [
+      {
+        "Номенклатура": "{{$dotenv SHOP_INVOICES_NOMENKLATURA}}",
+        "Количество": 1,
+        "Цена": 100,
+        "Сумма": 100,
+        "СуммаНДС": 0,
+        "Всего": 100
+      }
+    ]
+  },
+  "type": "Документ._ДемоСчетНаОплатуПокупателю"
+}
+
+### Отказ обязательного поля: Номенклатура
+# @name invoiceMissingRow
+POST {{$dotenv OBJECT_SERVICE_URL}}/object
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+Content-Type: application/json; charset=utf-8
+
+{
+  "header": {
+    "Дата": "{{$dotenv SHOP_INVOICES_DATE}}",
+    "ВалютаДокумента": "{{$dotenv SHOP_INVOICES_VALYUTA}}",
+    "Партнер": "{{$dotenv SHOP_INVOICES_PARTNER}}",
+    "Контрагент": "{{$dotenv SHOP_INVOICES_KONTRAGENT}}",
+    "Организация": "{{$dotenv SHOP_INVOICES_ORGANIZATSIYA}}",
+    "Ответственный": "{{$dotenv SHOP_INVOICES_OTVETSTVENNYI}}",
+    "Подразделение": "{{$dotenv SHOP_INVOICES_PODRAZDELENIE}}",
+    "Комментарий": null,
+    "ПроцентОплаты": null,
+    "СуммаВключаетНДС": null,
+    "СуммаОплаты": 100
+  },
+  "tables": {
+    "Товары": [
+      {
+        "Количество": 1,
+        "Цена": 100,
+        "Сумма": 100,
+        "СуммаНДС": 0,
+        "Всего": 100
+      }
+    ]
+  },
+  "type": "Документ._ДемоСчетНаОплатуПокупателю"
+}
+
+### Отказ обязательного поля: Договор
+# @name receiptMissingHeader
+POST {{$dotenv OBJECT_SERVICE_URL}}/object
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+Content-Type: application/json; charset=utf-8
+
+{
+  "type": "Документ._ДемоПоступлениеТоваров",
+  "header": {
+    "Дата": "{{$dotenv SHOP_INVOICES_DATE}}",
+    "Организация": "{{$dotenv OBJECT_SERVICE_RECEIPT_ORGANIZATSIYA}}",
+    "Партнер": "{{$dotenv OBJECT_SERVICE_RECEIPT_PARTNER}}",
+    "Контрагент": "{{$dotenv OBJECT_SERVICE_RECEIPT_KONTRAGENT}}",
+    "МестоХранения": "{{$dotenv OBJECT_SERVICE_RECEIPT_MESTO_KHRANENIYA}}",
+    "Валюта": null,
+    "Ответственный": "{{$dotenv OBJECT_SERVICE_RECEIPT_OTVETSTVENNYI}}",
+    "Комментарий": null
+  },
+  "tables": {
+    "Товары": [
+      {
+        "Номенклатура": "{{$dotenv OBJECT_SERVICE_RECEIPT_NOMENKLATURA}}",
+        "Количество": 1,
+        "Цена": 100,
+        "НомерГТД": null
+      }
+    ]
+  }
+}
+
+### Отказ обязательного поля: Количество
+# @name receiptMissingRow
+POST {{$dotenv OBJECT_SERVICE_URL}}/object
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+Content-Type: application/json; charset=utf-8
+
+{
+  "type": "Документ._ДемоПоступлениеТоваров",
+  "header": {
+    "Дата": "{{$dotenv SHOP_INVOICES_DATE}}",
+    "Организация": "{{$dotenv OBJECT_SERVICE_RECEIPT_ORGANIZATSIYA}}",
+    "Партнер": "{{$dotenv OBJECT_SERVICE_RECEIPT_PARTNER}}",
+    "Контрагент": "{{$dotenv OBJECT_SERVICE_RECEIPT_KONTRAGENT}}",
+    "Договор": "{{$dotenv OBJECT_SERVICE_RECEIPT_DOGOVOR}}",
+    "МестоХранения": "{{$dotenv OBJECT_SERVICE_RECEIPT_MESTO_KHRANENIYA}}",
+    "Валюта": null,
+    "Ответственный": "{{$dotenv OBJECT_SERVICE_RECEIPT_OTVETSTVENNYI}}",
+    "Комментарий": null
+  },
+  "tables": {
+    "Товары": [
+      {
+        "Номенклатура": "{{$dotenv OBJECT_SERVICE_RECEIPT_NOMENKLATURA}}",
+        "Цена": 100,
+        "НомерГТД": null
+      }
+    ]
+  }
+}
+
+### Полное чтение: Справочник._ДемоПартнеры
+# @name partnerRead
+GET {{$dotenv OBJECT_SERVICE_URL}}/object?type=Справочник._ДемоПартнеры&id={{$dotenv OBJECT_SERVICE_PARTNER_ID}}
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Полное чтение: Документ._ДемоПоступлениеТоваров
+# @name receiptRead
+GET {{$dotenv OBJECT_SERVICE_URL}}/object?type=Документ._ДемоПоступлениеТоваров&id={{$dotenv OBJECT_SERVICE_RECEIPT_ID}}
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}
+
+### Полное чтение: Документ._ДемоСчетНаОплатуПокупателю
+# @name invoiceRead
+GET {{$dotenv OBJECT_SERVICE_URL}}/object?type=Документ._ДемоСчетНаОплатуПокупателю&id={{$dotenv OBJECT_SERVICE_INVOICE_ID}}
+Authorization: {{$dotenv OBJECT_SERVICE_AUTH}}

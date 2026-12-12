@@ -1,0 +1,35 @@
+# Выгрузка основной конфигурации и логи Designer
+1c/config/
+1c/logs/
+
+# Подключение v8-runner: стенд создаёт его из stand.json
+v8project.local.yaml
+
+# Бинарные выгрузки 1С. Релиз движка YAxUnit — исключение, его версия зафиксирована.
+*.cf
+*.cfe
+!vendor/yaxunit/YAxUnit-25.12.cfe
+*.dt
+
+# Секреты и личные настройки агентов
+.env
+.env.*
+# .claude/skills — общий каталог скиллов .agents/skills для Claude Code
+.claude/*
+!.claude/skills
+secrets/
+*.secret
+*.key
+*.pem
+
+# Рабочие файлы Superpowers
+.superpowers/
+
+# Логи
+*.log
+logs/
+
+# Кэши и зависимости
+__pycache__/
+node_modules/
+dist/

@@ -1,0 +1,9 @@
+{
+  "filter": {
+    "extensions": ["Тесты"],
+    "tags": ["Интеграция"]
+  },
+  "reportFormat": "jUnit",
+  "reportPath": "1c/logs/yaxunit/интеграция.xml",
+  "exitCode": "1c/logs/yaxunit/интеграция-exit.txt"
+}

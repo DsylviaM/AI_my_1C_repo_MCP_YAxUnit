@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ConfigDumpInfo xmlns="http://v8.1c.ru/8.3/xcf/dumpinfo" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" format="Hierarchical" version="2.21">
+	<ConfigVersions>
+		<Metadata name="CommonModule.ТестыЮнит" id="2cfa0c57-7375-408b-bf34-fa51ffb1dec5" configVersion="0000000000000000000000000000000000000000"/>
+		<Metadata name="CommonModule.ТестыЮнит.Module" id="2cfa0c57-7375-408b-bf34-fa51ffb1dec5.0" configVersion="0000000000000000000000000000000000000000"/>
+		<Metadata name="CommonModule.ТестыИнтеграция" id="78bc0853-ebac-4d98-bc64-69f85a8b59ae" configVersion="0000000000000000000000000000000000000000"/>
+		<Metadata name="CommonModule.ТестыИнтеграция.Module" id="78bc0853-ebac-4d98-bc64-69f85a8b59ae.0" configVersion="0000000000000000000000000000000000000000"/>
+		<Metadata name="Configuration.Тесты" id="8bd55fc0-3d42-432f-a880-74914b6724c9" configVersion="0000000000000000000000000000000000000000"/>
+	</ConfigVersions>
+</ConfigDumpInfo>
